@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Studyमंच - Test Series & Practice Portal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; user-select: none; }
+    body { background: #0b132b; color: #ffffff; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: linear-gradient(135deg, #1c2541, #0b132b); padding: 16px; border-bottom: 2px solid #d4af37; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-size: 20px; font-weight: 800; color: #f5ce62; letter-spacing: 0.5px; }
+    .badge { background: #d4af37; color: #0b132b; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px; }
+    .container { padding: 16px; flex: 1; }
+    .card { background: #1c2541; border: 1px solid #3a506b; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    .card h2 { font-size: 16px; color: #f5ce62; margin-bottom: 8px; }
+    .card p { font-size: 13px; color: #cbd5e1; line-height: 1.5; margin-bottom: 12px; }
+    input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #3a506b; background: #0b132b; color: #fff; margin-bottom: 10px; font-size: 14px; }
+    button { width: 100%; padding: 12px; border-radius: 8px; border: none; background: linear-gradient(135deg, #d4af37, #b48a1e); color: #0b132b; font-weight: 800; font-size: 15px; cursor: pointer; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .tile { background: #0b132b; border: 1px solid #3a506b; border-radius: 10px; padding: 14px; text-align: center; }
+    .tile span { display: block; font-size: 22px; margin-bottom: 6px; }
+    .tile strong { font-size: 13px; color: #f8fafc; }
+    .hidden { display: none; }
+    footer { text-align: center; padding: 12px; font-size: 11px; color: #94a3b8; border-top: 1px solid #1c2541; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">📚 Studyमंच</div>
+    <div class="badge">APK v1.0</div>
+  </header>
+
+  <div class="container">
+    <!-- Student Login Section -->
+    <div id="loginBox" class="card">
+      <h2>छात्र लॉगिन (Student Sign-In)</h2>
+      <p>अपनी टेस्ट सीरीज़, प्रैक्टिस सेट और PYQ एक्सेस करने के लिए मोबाइल नंबर और पासवर्ड दर्ज करें।</p>
+      <input type="tel" id="mobileInput" placeholder="मोबाइल नंबर (10 अंक)" maxlength="10" />
+      <input type="password" id="passInput" placeholder="पासवर्ड दर्ज करें" />
+      <button onclick="handleLogin()">लॉगिन करें</button>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashBox" class="hidden">
+      <div class="card">
+        <h2>स्वागत है, <span id="userLabel">छात्र</span> 👋</h2>
+        <p>आपका <strong>Studyमंच</strong> पोर्टल सक्रिय है। नीचे से अपनी श्रेणी चुनें:</p>
+        <div class="grid">
+          <div class="tile" onclick="alert('टेस्ट सीरीज़ मॉड्यूल अगला चरण है')"><span>📝</span><strong>Test Series</strong></div>
+          <div class="tile" onclick="alert('प्रैक्टिस सेट मॉड्यूल अगला चरण है')"><span>🎯</span><strong>Practice Sets</strong></div>
+          <div class="tile" onclick="alert('PYQ बैंक मॉड्यूल अगला चरण है')"><span>📖</span><strong>PYQ Bank</strong></div>
+          <div class="tile" onclick="alert('पेड नोट्स मॉड्यूल अगला चरण है')"><span>📑</span><strong>Paid Notes</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>Studyमंच (StudyManch) • Protected App Environment</footer>
+
+  <script>
+    function handleLogin() {
+      const mob = document.getElementById('mobileInput').value.trim();
+      const pass = document.getElementById('passInput').value.trim();
+      if (mob.length < 10 || !pass) {
+        alert('कृपया सही 10 अंकों का मोबाइल नंबर और पासवर्ड डालें।');
+        return;
+      }
+      document.getElementById('userLabel').innerText = mob;
+      document.getElementById('loginBox').classList.add('hidden');
+      document.getElementById('dashBox').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
